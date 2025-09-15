@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  ros2-dev:
+    image: ros:humble-ros-base
+    container_name: ros2_humble_dev
+    volumes:
+      - ./ros2_ws:/ros2_ws
+    working_dir: /ros2_ws
+    command: >
+      bash -c "source /opt/ros/humble/setup.bash && 
+               source install/local_setup.bash && 
+               ros2 launch factory_robot_controller factory_launch.py"
+    environment:
+      - "ROS_DOMAIN_ID=42"
+    networks:
+      - ros_net
+
+networks:
+  ros_net:
+    driver: bridge

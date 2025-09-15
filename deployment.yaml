@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smart-factory-robot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: smart-factory-robot
+  template:
+    metadata:
+      labels:
+        app: smart-factory-robot
+    spec:
+      containers:
+      - name: ros2-app
+        # Replace with your own Docker Hub/GHCR repository
+        image: docker.io/akgunkaan/smart-factory-ros-demo:latest
+        command: ["bash", "-c", "source /opt/ros/humble/setup.bash && source install/local_setup.bash && ros2 launch factory_robot_controller factory_launch.py"]
+        env:
+        - name: "ROS_DOMAIN_ID"
+          value: "42"
